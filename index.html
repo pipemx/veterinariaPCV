@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.S.V. de Conkal - Clínica Veterinaria | Conkal, Yucatán</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --blue: #1565C0;
+            --blue-dark: #0D47A1;
+            --blue-light: #42A5F5;
+            --yellow: #FFC107;
+            --yellow-dark: #F9A825;
+            --coral: #FF6B6B;
+            --green: #43A047;
+            --green-light: #66BB6A;
+            --cream: #FFF8E1;
+            --warm-bg: #FFFEF7;
+            --text-dark: #1a1a2e;
+            --text-mid: #37474F;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--warm-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ========== INTRO SPLASH ========== */
+        #intro-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 50%, #0a3d7a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #intro-splash.fade-out {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .paw-trail {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: pawAppear 0.6s ease forwards;
+        }
+
+        @keyframes pawAppear {
+            0% { opacity: 0; transform: scale(0) rotate(var(--rot)); }
+            50% { opacity: 0.8; transform: scale(1.2) rotate(var(--rot)); }
+            100% { opacity: 0.4; transform: scale(1) rotate(var(--rot)); }
+        }
+
+        .intro-pet {
+            position: absolute;
+            bottom: -80px;
+            animation: petWalk 3s ease-in-out forwards;
+        }
+
+        .intro-pet.dog { left: 5%; animation-delay: 0.5s; }
+        .intro-pet.cat { right: 5%; animation-delay: 1.5s; }
+
+        @keyframes petWalk {
+            0% { bottom: -80px; opacity: 0; }
+            20% { bottom: 15%; opacity: 1; }
+            50% { bottom: 20%; }
+            80% { bottom: 18%; opacity: 1; }
+            100% { bottom: 15%; opacity: 0.3; }
+        }
+
+        .intro-logo-container {
+            animation: logoReveal 1.5s ease forwards;
+            animation-delay: 0.8s;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        @keyframes logoReveal {
+            0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+            60% { transform: scale(1.05) translateY(-5px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .intro-text {
+            animation: textReveal 1s ease forwards;
+            animation-delay: 2s;
+            opacity: 0;
+        }
+
+        @keyframes textReveal {
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-cta {
+            animation: textReveal 1s ease forwards;
+            animation-delay: 2.5s;
+            opacity: 0;
+        }
+
+        /* ========== FLOATING PAWS BG ========== */
+        .floating-paws {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-paw {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.06;
+            animation: floatPaw linear infinite;
+        }
+
+        @keyframes floatPaw {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.06; }
+            90% { opacity: 0.06; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 700;
+            color: var(--text-mid);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--yellow);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover { color: var(--blue); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ========== HERO ========== */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f4fd 0%, #fff8e1 30%, #e1f5e8 60%, #fff3e0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: blobFloat 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -20px) scale(1.1); }
+        }
+
+        .hero-mascot {
+            animation: heroBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes heroBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-mascot-dog { animation-delay: 0s; }
+        .hero-mascot-cat { animation-delay: 1.5s; }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+        /* ========== SERVICE CARDS ========== */
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: var(--card-accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            border-color: var(--card-accent);
+        }
+
+        .service-icon {
+            width: 70px; height: 70px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        /* ========== EMERGENCY BANNER ========== */
+        .emergency-banner {
+            background: linear-gradient(135deg, var(--coral), #ff4757);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-banner::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px);
+        }
+
+        .pulse-dot {
+            width: 12px; height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        /* ========== STATS ========== */
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, var(--blue), var(--blue-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover { transform: translateY(-5px); }
+
+        .testimonial-card::before {
+            content: '\201C';
+            position: absolute;
+            top: -10px; left: 20px;
+            font-size: 5rem;
+            color: var(--yellow);
+            font-family: Georgia, serif;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .star-rating { color: var(--yellow); }
+
+        /* ========== GALLERY ========== */
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover { transform: scale(1.03); }
+
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex; align-items: flex-end;
+            padding: 1rem;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* ========== FORM ========== */
+        .form-section {
+            background: linear-gradient(135deg, #e8f4fd 0%, #fff8e1 100%);
+        }
+
+        .whatsapp-form {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .whatsapp-form::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #25D366, #128C7E, var(--blue));
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #25D366;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.15);
+        }
+
+        .form-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .service-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+            user-select: none;
+            background: white;
+        }
+
+        .service-chip:hover {
+            border-color: #25D366;
+            background: #e8f5e9;
+        }
+
+        .service-chip.selected {
+            border-color: #25D366;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #1b5e20;
+        }
+
+        .service-chip.selected::after { content: ' ✓'; }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-btn:active { transform: translateY(0); }
+
+        /* ========== MAP ========== */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        /* ========== CLINIC IMAGE ========== */
+        .clinic-image-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 4px solid white;
+            position: relative;
+        }
+
+        .clinic-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .clinic-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .clinic-image-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(13,71,161,0.85), transparent);
+            padding: 1.5rem;
+            color: white;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, var(--blue-dark), #0a3d7a);
+            color: white;
+        }
+
+        /* ========== FLOATING WHATSAPP BUTTON ========== */
+        .float-wa {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            z-index: 900;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: waFloat 2s ease-in-out infinite;
+            text-decoration: none;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        @keyframes waFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ========== BACK TO TOP ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem; left: 2rem;
+            z-index: 900;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: none;
+        }
+
+        .back-to-top.visible { opacity: 1; transform: translateY(0); }
+        .back-to-top:hover { background: var(--blue-dark); transform: translateY(-3px); }
+
+        /* ========== SCHEDULE BADGE ========== */
+        .schedule-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .open { background: #e8f5e9; color: #2e7d32; }
+        .closed { background: #ffebee; color: #c62828; }
+
+        /* ========== CONFETTI ========== */
+        .confetti {
+            position: fixed;
+            width: 10px; height: 10px;
+            border-radius: 2px;
+            z-index: 9998;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+        }
+
+        /* ========== PET WALKER ========== */
+        .pet-walker {
+            position: fixed;
+            bottom: 0; left: -100px;
+            z-index: 50;
+            font-size: 3rem;
+            animation: walkAcross 25s linear infinite;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        @keyframes walkAcross {
+            0% { left: -100px; }
+            100% { left: calc(100vw + 100px); }
+        }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed;
+            bottom: 5rem; right: 2rem;
+            z-index: 9999;
+            background: #1b5e20;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Nunito', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Logo shine */
+        .logo-shine { position: relative; overflow: hidden; }
+
+        .logo-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -60%;
+            width: 40%; height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(25deg);
+            animation: logoShine 3s ease-in-out infinite;
+        }
+
+        @keyframes logoShine {
+            0%, 100% { left: -60%; }
+            50% { left: 120%; }
+        }
+
+        /* Heartbeat for emergency */
+        .heartbeat { animation: heartbeat 1s ease-in-out infinite; }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            56% { transform: scale(1); }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .stat-number { font-size: 2rem; }
+            .whatsapp-form { padding: 1.5rem; }
+            .hero-title { font-size: 2.2rem !important; }
+        }
+
+        /* ========== REDUCED MOTION ========== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== INTRO SPLASH ========== -->
+<div id="intro-splash">
+    <div id="splash-paws"></div>
+    <div class="intro-pet dog" style="font-size: 5rem;">🐕</div>
+    <div class="intro-pet cat" style="font-size: 4.5rem;">🐈</div>
+
+    <div class="intro-logo-container logo-shine" style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 4px solid rgba(255,255,255,0.3); box-shadow: 0 0 40px rgba(255,193,7,0.4);">
+        <img src="https://z-cdn-media.chatglm.cn/files/2544845d-2afa-46df-b3ab-10fb87c8d9e2.png?auth_key=1879072845-41aef194f0b3476abf06d4e62263aedb-0-5f5c4e30b847de4fe07b8c9b33404fe3" alt="P.S.V. de Conkal Logo" style="width: 100%; height: 100%; object-fit: contain; background: white; border-radius: 50%;">
+    </div>
+
+    <div class="intro-text text-center mt-6">
+        <h1 style="font-family: 'Fredoka', sans-serif; font-size: 2rem; color: white; font-weight: 700; letter-spacing: 1px;">P.S.V. de Conkal</h1>
+        <p style="color: var(--yellow); font-weight: 600; font-size: 1.1rem; margin-top: 0.5rem;">Productos y Servicios Veterinarios</p>
+    </div>
+
+    <div class="intro-cta mt-8">
+        <button id="enter-site-btn" style="background: var(--yellow); color: var(--blue-dark); font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.1rem; padding: 0.8rem 2.5rem; border-radius: 50px; border: none; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(255,193,7,0.4);">
+            <i class="fas fa-paw" style="margin-right: 0.5rem;"></i>Ingresa ahora
+        </button>
+    </div>
+</div>
+
+<!-- ========== FLOATING PAWS BACKGROUND ========== -->
+<div class="floating-paws" id="floating-paws"></div>
+
+<!-- ========== PET WALKER ========== -->
+<div class="pet-walker" id="pet-walker">🐕</div>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+        <a href="#hero" class="flex items-center gap-3" style="text-decoration: none;">
+            <div style="width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid var(--yellow); box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <img src="https://z-cdn-media.chatglm.cn/files/2544845d-2afa-46df-b3ab-10fb87c8d9e2.png?auth_key=1879072845-41aef194f0b3476abf06d4e62263aedb-0-5f5c4e30b847de4fe07b8c9b33404fe3" alt="Logo" style="width: 100%; height: 100%; object-fit: contain; background: white;">
+            </div>
+            <div>
+                <div style="font-family: 'Fredoka', sans-serif; font-weight: 700; color: var(--blue-dark); font-size: 1.1rem; line-height: 1.1;">P.S.V. de Conkal</div>
+                <div style="font-size: 0.7rem; color: var(--text-mid); font-weight: 600;">Productos y Servicios Veterinarios</div>
+            </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6">
+            <a href="#servicios" class="nav-link text-sm">Servicios</a>
+            <a href="#nosotros" class="nav-link text-sm">Nosotros</a>
+            <a href="#galeria" class="nav-link text-sm">Galeria</a>
+            <a href="#testimonios" class="nav-link text-sm">Testimonios</a>
+            <a href="#contacto" class="nav-link text-sm">Contacto</a>
+            <a href="#contacto" style="background: var(--yellow); color: var(--blue-dark); font-weight: 800; font-size: 0.9rem; padding: 0.6rem 1.5rem; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 3px 10px rgba(255,193,7,0.3);">
+                <i class="fab fa-whatsapp" style="margin-right: 0.3rem;"></i>Agendar cita
+            </a>
+        </div>
+
+        <button class="md:hidden text-2xl" id="mobile-menu-btn" style="color: var(--blue-dark); background: none; border: none; cursor: pointer;">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden hidden" style="background: white; border-top: 1px solid #eee; padding: 1rem;">
+        <div class="flex flex-col gap-3">
+            <a href="#servicios" class="nav-link text-sm py-2" onclick="closeMobileMenu()">Servicios</a>
+            <a href="#nosotros" class="nav-link text-sm py-2" onclick="closeMobileMenu()">Nosotros</a>
+            <a href="#galeria" class="nav-link text-sm py-2" onclick="closeMobileMenu()">Galeria</a>
+            <a href="#testimonios" class="nav-link text-sm py-2" onclick="closeMobileMenu()">Testimonios</a>
+            <a href="#contacto" class="nav-link text-sm py-2" onclick="closeMobileMenu()">Contacto</a>
+            <a href="#contacto" onclick="closeMobileMenu()" style="background: var(--yellow); color: var(--blue-dark); font-weight: 800; font-size: 0.9rem; padding: 0.6rem 1.5rem; border-radius: 50px; text-decoration: none; text-align: center;">
+                <i class="fab fa-whatsapp" style="margin-right: 0.3rem;"></i>Agendar cita
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="hero-section flex items-center" id="hero" style="padding-top: 80px;">
+    <div class="hero-blob" style="width: 400px; height: 400px; background: var(--blue-light); top: 10%; left: -5%;"></div>
+    <div class="hero-blob" style="width: 300px; height: 300px; background: var(--yellow); bottom: 10%; right: -3%; animation-delay: 2s;"></div>
+    <div class="hero-blob" style="width: 250px; height: 250px; background: var(--green-light); top: 50%; left: 40%; animation-delay: 4s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-0 relative z-10">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="reveal">
+                <h1 class="hero-title" style="font-family: 'Fredoka', sans-serif; font-size: 3.2rem; font-weight: 700; line-height: 1.1; color: var(--blue-dark);">
+                    Tu mascota merece<br>
+                    <span style="color: var(--yellow-dark);">el mejor cuidado</span>
+                </h1>
+
+                <p style="font-size: 1.15rem; color: var(--text-mid); margin-top: 1.2rem; line-height: 1.7; max-width: 500px;">
+                    En <strong>P.S.V. de Conkal</strong> tratamos a tu mejor amigo como se merece. Atencion medica, estetica canina y urgencias con el profesionalismo y carino que tu mascota necesita.
+                </p>
+
+                <div class="flex flex-wrap gap-3 mt-8">
+                    <a href="#contacto" style="background: var(--blue); color: white; font-weight: 800; font-size: 1.05rem; padding: 0.9rem 2rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 6px 20px rgba(21,101,192,0.3);"
+                       onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 30px rgba(21,101,192,0.4)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(21,101,192,0.3)'">
+                        <i class="fab fa-whatsapp"></i>Agendar cita
+                    </a>
+                    <a href="#servicios" style="background: white; color: var(--blue-dark); font-weight: 800; font-size: 1.05rem; padding: 0.9rem 2rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; border: 2px solid var(--blue); transition: all 0.3s ease;"
+                       onmouseover="this.style.background='var(--blue)'; this.style.color='white'"
+                       onmouseout="this.style.background='white'; this.style.color='var(--blue-dark)'">
+                        <i class="fas fa-paw"></i>Nuestros servicios
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-6 mt-8">
+                    <div class="text-center">
+                        <div class="stat-number count-up" data-target="10" style="font-size: 1.8rem;">0</div>
+                        <div style="font-size: 0.8rem; color: var(--text-mid); font-weight: 600;">Anos de experiencia</div>
+                    </div>
+                    <div style="width: 1px; background: #ddd;"></div>
+                    <div class="text-center">
+                        <div class="stat-number count-up" data-target="5000" style="font-size: 1.8rem;">0</div>
+                        <div style="font-size: 0.8rem; color: var(--text-mid); font-weight: 600;">Mascotas atendidas</div>
+                    </div>
+                    <div style="width: 1px; background: #ddd;"></div>
+                    <div class="text-center">
+                        <div class="stat-number count-up" data-target="98" style="font-size: 1.8rem;">0</div>
+                        <div style="font-size: 0.8rem; color: var(--text-mid); font-weight: 600;">% Satisfaccion</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center items-center" style="min-height: 400px;">
+                <div style="position: absolute; width: 320px; height: 320px; border-radius: 50%; background: linear-gradient(135deg, var(--yellow), var(--yellow-dark)); opacity: 0.2;"></div>
+                <div style="position: absolute; width: 250px; height: 250px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-light), var(--blue)); opacity: 0.15; top: 10%; right: 5%;"></div>
+                <div class="hero-mascot hero-mascot-dog" style="position: relative; z-index: 2; font-size: 8rem; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));">🐕</div>
+                <div class="hero-mascot hero-mascot-cat" style="position: absolute; bottom: 10%; right: 10%; z-index: 3; font-size: 5rem; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));">🐈</div>
+                <div style="position: absolute; top: 10%; right: 25%; font-size: 2rem; animation: heroBounce 2s ease-in-out infinite; animation-delay: 0.5s; z-index: 4;">💙</div>
+                <div style="position: absolute; top: 30%; left: 5%; font-size: 1.5rem; animation: heroBounce 2.5s ease-in-out infinite; animation-delay: 1s; z-index: 4; opacity: 0.5;">🐾</div>
+                <div style="position: absolute; bottom: 5%; left: 15%; font-size: 2rem; animation: heroBounce 2.8s ease-in-out infinite; animation-delay: 0.7s; z-index: 4;">🩺</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== EMERGENCY BANNER ========== -->
+<section class="emergency-banner py-4" style="position: relative; z-index: 10;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 relative z-10">
+        <div class="flex items-center gap-3">
+            <span class="heartbeat" style="font-size: 2rem;">🚨</span>
+            <div>
+                <div style="font-weight: 900; color: white; font-size: 1.1rem;">Servicio de Urgencias 24/7</div>
+                <div style="color: rgba(255,255,255,0.85); font-size: 0.9rem;">Atencion inmediata cuando tu mascota lo necesita</div>
+            </div>
+        </div>
+        <a href="https://wa.me/529993251986?text=%F0%9F%9A%A8%20URGENCIA%3A%20Necesito%20atencion%20inmediata%20para%20mi%20mascota" target="_blank"
+           style="background: white; color: var(--coral); font-weight: 900; padding: 0.7rem 1.8rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"
+           onmouseover="this.style.transform='scale(1.05)'"
+           onmouseout="this.style.transform='scale(1)'">
+            <i class="fab fa-whatsapp"></i>Llamar ahora
+        </a>
+    </div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section id="servicios" style="padding: 6rem 0; background: var(--warm-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center reveal">
+            <div style="font-size: 0.9rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">Nuestros Servicios</div>
+            <h2 style="font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text-dark);">
+                Todo lo que tu mascota necesita <span style="color: var(--yellow-dark);">en un solo lugar</span>
+            </h2>
+            <p style="color: var(--text-mid); max-width: 600px; margin: 1rem auto 0; font-size: 1.05rem;">
+                Ofrecemos una gama completa de servicios veterinarios con la mejor atencion y tecnologia para el bienestar de tu companero peludo.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            <div class="service-card reveal-scale" style="--card-accent: var(--blue); transition-delay: 0.1s;">
+                <div class="service-icon" style="background: #e3f2fd; color: var(--blue);"><i class="fas fa-stethoscope"></i></div>
+                <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text-dark);">Consulta General</h3>
+                <p style="color: var(--text-mid); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.6;">Revision completa, diagnostico preciso y tratamiento personalizado para tu mascota.</p>
+                <div style="margin-top: 1rem; font-weight: 800; color: var(--blue); font-size: 0.9rem;"><i class="fas fa-arrow-right" style="margin-right: 0.3rem;"></i>Agendar consulta</div>
+            </div>
+            <div class="service-card reveal-scale" style="--card-accent: var(--coral); transition-delay: 0.2s;">
+                <div class="service-icon" style="background: #ffebee; color: var(--coral);"><i class="fas fa-heart-pulse"></i></div>
+                <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text-dark);">Urgencias Veterinarias</h3>
+                <p style="color: var(--text-mid); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.6;">Atencion inmediata las 24 horas del dia, los 7 dias de la semana. Estamos aqui cuando mas nos necesitas.</p>
+                <div style="margin-top: 1rem; font-weight: 800; color: var(--coral); font-size: 0.9rem;"><i class="fas fa-arrow-right" style="margin-right: 0.3rem;"></i>Llamar ahora</div>
+            </div>
+            <div class="service-card reveal-scale" style="--card-accent: #ab47bc; transition-delay: 0.3s;">
+                <div class="service-icon" style="background: #f3e5f5; color: #ab47bc;"><i class="fas fa-scissors"></i></div>
+                <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text-dark);">Estetica Canina</h3>
+                <p style="color: var(--text-mid); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.6;">Bano, corte de pelo, unas, limpieza dental y mas. Tu mascota saldra guapissima.</p>
+                <div style="margin-top: 1rem; font-weight: 800; color: #ab47bc; font-size: 0.9rem;"><i class="fas fa-arrow-right" style="margin-right: 0.3rem;"></i>Reservar turno</div>
+            </div>
+            <div class="service-card reveal-scale" style="--card-accent: var(--green); transition-delay: 0.4s;">
+                <div class="service-icon" style="background: #e8f5e9; color: var(--green);"><i class="fas fa-hand-holding-medical"></i></div>
+                <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text-dark);">Cirugia Veterinaria</h3>
+                <p style="color: var(--text-mid); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.6;">Procedimientos quirurgicos con los mas altos estandares de seguridad e higiene profesional.</p>
+                <div style="margin-top: 1rem; font-weight: 800; color: var(--green); font-size: 0.9rem;"><i class="fas fa-arrow-right" style="margin-right: 0.3rem;"></i>Consultar</div>
+            </div>
+            <div class="service-card reveal-scale" style="--card-accent: var(--yellow-dark); transition-delay: 0.5s;">
+                <div class="service-icon" style="background: #fff8e1; color: var(--yellow-dark);"><i class="fas fa-shield-heart"></i></div>
+                <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text-dark);">Esterilizacion</h3>
+                <p style="color: var(--text-mid); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.6;">Cuida la salud de tu mascota y evita camadas no deseadas. Promociones disponibles.</p>
+                <div style="margin-top: 1rem; font-weight: 800; color: var(--yellow-dark); font-size: 0.9rem;"><i class="fas fa-arrow-right" style="margin-right: 0.3rem;"></i>Conocer mas</div>
+            </div>
+            <div class="service-card reveal-scale" style="--card-accent: #00897b; transition-delay: 0.6s;">
+                <div class="service-icon" style="background: #e0f2f1; color: #00897b;"><i class="fas fa-syringe"></i></div>
+                <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text-dark);">Vacunacion y Desparasitacion</h3>
+                <p style="color: var(--text-mid); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.6;">Esquemas completos de vacunacion y desparasitacion para mantener a tu mascota protegida.</p>
+                <div style="margin-top: 1rem; font-weight: 800; color: #00897b; font-size: 0.9rem;"><i class="fas fa-arrow-right" style="margin-right: 0.3rem;"></i>Agendar</div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 mt-10 reveal">
+            <span style="background: white; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; color: var(--text-mid); border: 1px solid #e0e0e0;">🔬 Laboratorio clinico</span>
+            <span style="background: white; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; color: var(--text-mid); border: 1px solid #e0e0e0;">📷 Radiografias</span>
+            <span style="background: white; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; color: var(--text-mid); border: 1px solid #e0e0e0;">💊 Farmacia veterinaria</span>
+            <span style="background: white; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; color: var(--text-mid); border: 1px solid #e0e0e0;">🏥 Hospitalizacion</span>
+            <span style="background: white; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; color: var(--text-mid); border: 1px solid #e0e0e0;">🧬 Ecografia</span>
+            <span style="background: white; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; color: var(--text-mid); border: 1px solid #e0e0e0;">🐾 Pension y guarderia</span>
+        </div>
+    </div>
+</section>
+
+<!-- ========== NOSOTROS / STATS ========== -->
+<section id="nosotros" style="padding: 5rem 0; background: linear-gradient(135deg, var(--blue-dark), #0a3d7a); position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; opacity: 0.05;">
+        <div style="position: absolute; top: 10%; left: 5%; font-size: 4rem;">🐾</div>
+        <div style="position: absolute; top: 60%; left: 80%; font-size: 3rem;">🐾</div>
+        <div style="position: absolute; top: 30%; left: 50%; font-size: 5rem;">🐾</div>
+        <div style="position: absolute; top: 80%; left: 20%; font-size: 2.5rem;">🐾</div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal-left">
+                <div style="font-size: 0.9rem; font-weight: 800; color: var(--yellow); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">Sobre Nosotros</div>
+                <h2 style="font-family: 'Fredoka', sans-serif; font-size: 2.3rem; font-weight: 700; color: white; line-height: 1.2;">Mas de una decada cuidando a las mascotas de Conkal</h2>
+                <p style="color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-top: 1.2rem; line-height: 1.8;">
+                    En <strong style="color: var(--yellow);">P.S.V. de Conkal</strong> somos un equipo de medicos veterinarios comprometidos con la salud y bienestar de tu mascota. Nuestra mision es brindar atencion de calidad con calidez humana, porque sabemos que cada paciente es un miembro especial de tu familia.
+                </p>
+                <p style="color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-top: 1rem; line-height: 1.8;">
+                    Contamos con equipo de diagnostico avanzado, instalaciones modernas y un equipo profesional que se actualiza constantemente para ofrecerte lo mejor.
+                </p>
+
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.15);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🩺</div>
+                        <div style="color: white; font-weight: 800; font-size: 0.95rem;">Profesionalismo</div>
+                        <div style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Atencion con los mas altos estandares</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.15);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">💛</div>
+                        <div style="color: white; font-weight: 800; font-size: 0.95rem;">Compasion</div>
+                        <div style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Tratamos a cada mascota con carino</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.15);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🔬</div>
+                        <div style="color: white; font-weight: 800; font-size: 0.95rem;">Tecnologia</div>
+                        <div style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Equipo de diagnostico avanzado</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.15);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🤝</div>
+                        <div style="color: white; font-weight: 800; font-size: 0.95rem;">Confianza</div>
+                        <div style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Miles de familias nos respaldan</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal-right">
+                <div class="grid grid-cols-2 gap-5">
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px);">
+                        <div style="font-size: 3rem; font-weight: 900; font-family: 'Fredoka'; color: var(--yellow);" class="count-up" data-target="10">0</div>
+                        <div style="color: rgba(255,255,255,0.8); font-weight: 700; font-size: 0.95rem;">Anos de experiencia</div>
+                        <div style="font-size: 2rem; margin-top: 0.5rem;">🎓</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px);">
+                        <div style="font-size: 3rem; font-weight: 900; font-family: 'Fredoka'; color: var(--yellow);" class="count-up" data-target="5000">0</div>
+                        <div style="color: rgba(255,255,255,0.8); font-weight: 700; font-size: 0.95rem;">Mascotas atendidas</div>
+                        <div style="font-size: 2rem; margin-top: 0.5rem;">🐕</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px);">
+                        <div style="font-size: 3rem; font-weight: 900; font-family: 'Fredoka'; color: var(--yellow);" class="count-up" data-target="98">0</div>
+                        <div style="color: rgba(255,255,255,0.8); font-weight: 700; font-size: 0.95rem;">% Satisfaccion</div>
+                        <div style="font-size: 2rem; margin-top: 0.5rem;">⭐</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px);">
+                        <div style="font-size: 3rem; font-weight: 900; font-family: 'Fredoka'; color: var(--yellow);" class="count-up" data-target="24">0</div>
+                        <div style="color: rgba(255,255,255,0.8); font-weight: 700; font-size: 0.95rem;">Horas de urgencias</div>
+                        <div style="font-size: 2rem; margin-top: 0.5rem;">🚨</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== GALERIA ========== -->
+<section id="galeria" style="padding: 5rem 0; background: var(--warm-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center reveal">
+            <div style="font-size: 0.9rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">Galeria</div>
+            <h2 style="font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text-dark);">Momentos de <span style="color: var(--yellow-dark);">amor peludo</span></h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.1s;"><img src="https://picsum.photos/seed/vetdog1/400/300.jpg" alt="Mascota atendida"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Consulta general 🩺</span></div></div>
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.2s;"><img src="https://picsum.photos/seed/vetcat2/400/300.jpg" alt="Gatito atendido"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Estetica canina ✂️</span></div></div>
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.3s;"><img src="https://picsum.photos/seed/vetpup3/400/300.jpg" alt="Cachorro"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Vacunacion 💉</span></div></div>
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.4s;"><img src="https://picsum.photos/seed/vetdog4/400/300.jpg" alt="Perro feliz"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Cirugia exitosa 🎉</span></div></div>
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.5s;"><img src="https://picsum.photos/seed/vetcat5/400/300.jpg" alt="Gato recuperado"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Recuperacion 💪</span></div></div>
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.6s;"><img src="https://picsum.photos/seed/vetpet6/400/300.jpg" alt="Mascota contenta"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Bano y corte 🛁</span></div></div>
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.7s;"><img src="https://picsum.photos/seed/vetdog7/400/300.jpg" alt="Perro jugando"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Radiografia 🔬</span></div></div>
+            <div class="gallery-item reveal-scale" style="height: 250px; transition-delay: 0.8s;"><img src="https://picsum.photos/seed/vetcat8/400/300.jpg" alt="Gatito sano"><div class="gallery-overlay"><span style="color: white; font-weight: 700; font-size: 0.9rem;">Esterilizacion 🛡️</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TESTIMONIOS ========== -->
+<section id="testimonios" style="padding: 5rem 0; background: linear-gradient(135deg, #fff8e1, #e8f4fd); overflow: hidden;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center reveal">
+            <div style="font-size: 0.9rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">Testimonios</div>
+            <h2 style="font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text-dark);">Lo que dicen <span style="color: var(--yellow-dark);">nuestros clientes</span></h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 mt-10">
+            <div class="testimonial-card reveal-left" style="transition-delay: 0.1s;">
+                <div class="star-rating mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="color: var(--text-mid); line-height: 1.7; font-style: italic;">"Salvaron a mi perrito Max cuando nadie mas podia. La atencion fue increible, muy profesionales y humanos. Estare eternamente agradecida."</p>
+                <div class="flex items-center gap-3 mt-4">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800;">M</div>
+                    <div><div style="font-weight: 800; color: var(--text-dark); font-size: 0.95rem;">Maria Estrada</div><div style="font-size: 0.8rem; color: var(--text-mid);">Dueña de Max 🐕</div></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal" style="transition-delay: 0.2s;">
+                <div class="star-rating mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="color: var(--text-mid); line-height: 1.7; font-style: italic;">"La estetica canina es fantastica. Mi Luna sale hermosisima cada vez que la llevo. Ademas los precios son muy accesibles y el trato es de primera."</p>
+                <div class="flex items-center gap-3 mt-4">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: #ab47bc; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800;">R</div>
+                    <div><div style="font-weight: 800; color: var(--text-dark); font-size: 0.95rem;">Roberto Canul</div><div style="font-size: 0.8rem; color: var(--text-mid);">Dueño de Luna 🐈</div></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal-right" style="transition-delay: 0.3s;">
+                <div class="star-rating mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="color: var(--text-mid); line-height: 1.7; font-style: italic;">"Sterilicé a mi gatita aqui y todo fue perfecto. Me explicaron todo el proceso con paciencia y el seguimiento post-operatorio fue excelente."</p>
+                <div class="flex items-center gap-3 mt-4">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800;">A</div>
+                    <div><div style="font-weight: 800; color: var(--text-dark); font-size: 0.95rem;">Ana Poot</div><div style="font-size: 0.8rem; color: var(--text-mid);">Dueña de Michi 🐈</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FORMULARIO WHATSAPP ========== -->
+<section id="contacto" class="form-section" style="padding: 5rem 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center reveal">
+            <div style="font-size: 0.9rem; font-weight: 800; color: #25D366; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">Agenda tu cita</div>
+            <h2 style="font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text-dark);">Contactanos por <span style="color: #25D366;">WhatsApp</span></h2>
+            <p style="color: var(--text-mid); max-width: 500px; margin: 1rem auto 0; font-size: 1.05rem;">Completa el formulario y te responderemos directamente por WhatsApp en cuestion de minutos.</p>
+        </div>
+
+        <div class="whatsapp-form mt-10 reveal-scale">
+            <form id="whatsapp-form" onsubmit="return false;">
+                <div class="mb-4">
+                    <label style="font-weight: 800; font-size: 0.9rem; color: var(--text-dark); display: block; margin-bottom: 0.5rem;">👤 Tu nombre</label>
+                    <div style="position: relative;"><span class="form-icon">👤</span><input type="text" class="form-input" id="form-name" placeholder="Ej: Maria Garcia" required></div>
+                </div>
+                <div class="mb-4">
+                    <label style="font-weight: 800; font-size: 0.9rem; color: var(--text-dark); display: block; margin-bottom: 0.5rem;">📱 Tu telefono</label>
+                    <div style="position: relative;"><span class="form-icon">📱</span><input type="tel" class="form-input" id="form-phone" placeholder="Ej: 999 123 4567" required></div>
+                </div>
+                <div class="mb-4">
+                    <label style="font-weight: 800; font-size: 0.9rem; color: var(--text-dark); display: block; margin-bottom: 0.5rem;">🐾 Nombre de tu mascota</label>
+                    <div style="position: relative;"><span class="form-icon">🐾</span><input type="text" class="form-input" id="form-pet" placeholder="Ej: Firulais" required></div>
+                </div>
+                <div class="mb-4">
+                    <label style="font-weight: 800; font-size: 0.9rem; color: var(--text-dark); display: block; margin-bottom: 0.5rem;">🐕 Tipo de mascota</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" class="service-chip pet-type-chip" data-value="Perro 🐕" onclick="selectPetType(this)">🐕 Perro</button>
+                        <button type="button" class="service-chip pet-type-chip" data-value="Gato 🐈" onclick="selectPetType(this)">🐈 Gato</button>
+                        <button type="button" class="service-chip pet-type-chip" data-value="Ave 🐦" onclick="selectPetType(this)">🐦 Ave</button>
+                        <button type="button" class="service-chip pet-type-chip" data-value="Conejo 🐰" onclick="selectPetType(this)">🐰 Conejo</button>
+                        <button type="button" class="service-chip pet-type-chip" data-value="Otro 🐾" onclick="selectPetType(this)">🐾 Otro</button>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label style="font-weight: 800; font-size: 0.9rem; color: var(--text-dark); display: block; margin-bottom: 0.5rem;">🏥 Servicios de interes (selecciona uno o mas)</label>
+                    <div class="flex flex-wrap gap-2" id="services-container">
+                        <button type="button" class="service-chip" data-service="Consulta General" onclick="toggleService(this)">🩺 Consulta General</button>
+                        <button type="button" class="service-chip" data-service="Urgencias" onclick="toggleService(this)">🚨 Urgencias</button>
+                        <button type="button" class="service-chip" data-service="Estetica Canina" onclick="toggleService(this)">✂️ Estetica Canina</button>
+                        <button type="button" class="service-chip" data-service="Cirugia" onclick="toggleService(this)">🏥 Cirugia</button>
+                        <button type="button" class="service-chip" data-service="Esterilizacion" onclick="toggleService(this)">🛡️ Esterilizacion</button>
+                        <button type="button" class="service-chip" data-service="Vacunacion" onclick="toggleService(this)">💉 Vacunacion</button>
+                        <button type="button" class="service-chip" data-service="Desparasitacion" onclick="toggleService(this)">💊 Desparasitacion</button>
+                        <button type="button" class="service-chip" data-service="Radiografia" onclick="toggleService(this)">📷 Radiografia</button>
+                        <button type="button" class="service-chip" data-service="Laboratorio" onclick="toggleService(this)">🔬 Laboratorio</button>
+                        <button type="button" class="service-chip" data-service="Hospitalizacion" onclick="toggleService(this)">🛏️ Hospitalizacion</button>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label style="font-weight: 800; font-size: 0.9rem; color: var(--text-dark); display: block; margin-bottom: 0.5rem;">💬 Mensaje adicional</label>
+                    <div style="position: relative;"><span class="form-icon" style="top: 1rem; transform: none;">💬</span><textarea class="form-input" id="form-message" rows="3" placeholder="Cuentanos que necesita tu mascota..." style="resize: vertical; min-height: 80px;"></textarea></div>
+                </div>
+                <div class="text-center">
+                    <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
+                        <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i>Enviar por WhatsApp
+                    </button>
+                    <p style="font-size: 0.8rem; color: var(--text-mid); margin-top: 0.8rem; font-weight: 600;">Se abrira WhatsApp con tu mensaje listo para enviar</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== UBICACION ========== -->
+<section id="ubicacion" style="padding: 5rem 0; background: var(--warm-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center reveal">
+            <div style="font-size: 0.9rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">Visitanos</div>
+            <h2 style="font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text-dark);">Nuestra <span style="color: var(--yellow-dark);">ubicacion</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mt-10 items-start">
+            <!-- Mapa -->
+            <div class="map-container reveal-left">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.5!2d-89.5!3d21.0833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f567700e5e0a5ab%3A0x0!2sC.+20+105%2C+Conkal%2C+97345+Conkal%2C+Yuc.!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx"
+                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" title="Ubicacion P.S.V. de Conkal">
+                </iframe>
+            </div>
+
+            <!-- Info + Imagen fachada -->
+            <div class="reveal-right">
+                <!-- Imagen de la fachada -->
+                <div class="clinic-image-container" style="height: 220px; margin-bottom: 1.5rem;">
+                    <img src="https://z-cdn-media.chatglm.cn/files/cc98a9e1-2f04-4964-8700-d3fb0df431bc.png?auth_key=1879074794-cffaa6233c4549499b1db9b2cd6e0528-0-5524827b7727e53c7d20161c092f1d32" alt="Fachada Clinica Veterinaria P.S.V. de Conkal">
+                    <div class="clinic-image-overlay">
+                        <div>
+                            <div style="font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.1rem;">Clinica Veterinaria P.S.V. de Conkal</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">Tu clinica de confianza en Conkal, Yucatan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de contacto -->
+                <div style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.06);">
+                    <!-- Direccion -->
+                    <div class="flex items-start gap-4 mb-5">
+                        <div style="width: 50px; height: 50px; border-radius: 12px; background: #e3f2fd; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-location-dot" style="color: var(--blue); font-size: 1.3rem;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--text-dark); font-size: 1rem;">Direccion</div>
+                            <div style="color: var(--text-mid); font-size: 0.95rem; line-height: 1.5;">C. 20 105, Conkal, 97345 Conkal, Yuc., Mexico</div>
+                        </div>
+                    </div>
+
+                    <!-- Telefono local -->
+                    <div class="flex items-start gap-4 mb-5">
+                        <div style="width: 50px; height: 50px; border-radius: 12px; background: #fff8e1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-phone" style="color: var(--yellow-dark); font-size: 1.3rem;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--text-dark); font-size: 1rem;">Telefono local</div>
+                            <a href="tel:+529999124426" style="color: var(--blue); font-size: 0.95rem; text-decoration: none; font-weight: 700;">999 912 4426</a>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="flex items-start gap-4 mb-5">
+                        <div style="width: 50px; height: 50px; border-radius: 12px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.3rem;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--text-dark); font-size: 1rem;">WhatsApp</div>
+                            <a href="https://wa.me/529993251986" target="_blank" style="color: #25D366; font-size: 0.95rem; text-decoration: none; font-weight: 700;">52 999 325 1986</a>
+                        </div>
+                    </div>
+
+                    <!-- Horario -->
+                    <div class="flex items-start gap-4 mb-5">
+                        <div style="width: 50px; height: 50px; border-radius: 12px; background: #fff8e1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-clock" style="color: var(--yellow-dark); font-size: 1.3rem;"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--text-dark); font-size: 1rem;">Horario</div>
+                            <div style="color: var(--text-mid); font-size: 0.9rem; line-height: 1.8;">
+                                <div>Lunes a Viernes: 9:00 AM - 8:00 PM</div>
+                                <div>Sabados: 9:00 AM - 3:00 PM</div>
+                                <div>Domingos: Urgencias unicamente</div>
+                            </div>
+                            <div class="schedule-badge closed mt-2" id="schedule-badge-info" style="font-size: 0.8rem;">
+                                <span class="pulse-dot" style="width: 8px; height: 8px;"></span>
+                                <span id="schedule-text-info">Verificando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Boton Google Maps -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=C.+20+105%2C+Conkal%2C+97345+Conkal%2C+Yuc.%2C+Mexico" target="_blank"
+                       style="background: var(--blue); color: white; font-weight: 800; font-size: 1rem; padding: 0.9rem 2rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 6px 20px rgba(21,101,192,0.3); width: 100%; justify-content: center;"
+                       onmouseover="this.style.transform='translateY(-3px)'"
+                       onmouseout="this.style.transform='translateY(0)'">
+                        <i class="fas fa-diamond-turn-right"></i>Abrir en Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section style="padding: 5rem 0; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; opacity: 0.08;">
+        <div style="position: absolute; top: 5%; left: 10%; font-size: 6rem;">🐾</div>
+        <div style="position: absolute; bottom: 10%; right: 8%; font-size: 5rem;">🐾</div>
+        <div style="position: absolute; top: 50%; left: 60%; font-size: 4rem;">🐾</div>
+    </div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative z-10">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">🐕 💙 🐈</div>
+        <h2 style="font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; color: white; line-height: 1.2;">Tu mascota merece la mejor atencion</h2>
+        <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-top: 1rem; line-height: 1.7;">No esperes mas. Agenda tu cita hoy y brinda a tu companero peludo el cuidado profesional que se merece. Estamos listos para atenderte.</p>
+        <div class="flex flex-wrap justify-center gap-4 mt-8">
+            <a href="#contacto" style="background: var(--yellow); color: var(--blue-dark); font-weight: 900; font-size: 1.1rem; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 6px 20px rgba(255,193,7,0.4);"
+               onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 30px rgba(255,193,7,0.5)'"
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(255,193,7,0.4)'">
+                <i class="fab fa-whatsapp"></i>Agendar cita ahora
+            </a>
+            <a href="tel:+529999124426" style="background: transparent; color: white; font-weight: 800; font-size: 1.1rem; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; border: 2px solid rgba(255,255,255,0.4); transition: all 0.3s ease;"
+               onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='white'"
+               onmouseout="this.style.background='transparent'; this.style.borderColor='rgba(255,255,255,0.4)'">
+                <i class="fas fa-phone"></i>Llamar ahora
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" style="padding: 3rem 0 1.5rem;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid var(--yellow);">
+                        <img src="https://z-cdn-media.chatglm.cn/files/2544845d-2afa-46df-b3ab-10fb87c8d9e2.png?auth_key=1879072845-41aef194f0b3476abf06d4e62263aedb-0-5f5c4e30b847de4fe07b8c9b33404fe3" alt="Logo" style="width: 100%; height: 100%; object-fit: contain; background: white;">
+                    </div>
+                    <div>
+                        <div style="font-family: 'Fredoka'; font-weight: 700; font-size: 1.1rem;">P.S.V. de Conkal</div>
+                        <div style="font-size: 0.75rem; opacity: 0.7;">Productos y Servicios Veterinarios</div>
+                    </div>
+                </div>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7;">Cuidando la salud y bienestar de las mascotas de Conkal y la region con profesionalismo y amor.</p>
+            </div>
+            <div>
+                <div style="font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">Enlaces rapidos</div>
+                <div class="flex flex-col gap-2">
+                    <a href="#servicios" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Servicios</a>
+                    <a href="#nosotros" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Nosotros</a>
+                    <a href="#galeria" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Galeria</a>
+                    <a href="#testimonios" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Testimonios</a>
+                    <a href="#contacto" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Agendar cita</a>
+                    <a href="#ubicacion" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Ubicacion</a>
+                </div>
+            </div>
+            <div>
+                <div style="font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">Contacto</div>
+                <div class="flex flex-col gap-3">
+                    <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">
+                        <i class="fas fa-location-dot" style="margin-right: 0.5rem; color: var(--yellow);"></i>C. 20 105, Conkal, 97345
+                    </div>
+                    <div>
+                        <a href="tel:+529999124426" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem;">
+                            <i class="fas fa-phone" style="margin-right: 0.5rem; color: var(--yellow);"></i>999 912 4426
+                        </a>
+                    </div>
+                    <div>
+                        <a href="https://wa.me/529993251986" target="_blank" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem;">
+                            <i class="fab fa-whatsapp" style="margin-right: 0.5rem; color: #25D366;"></i>52 999 325 1986
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 2rem; padding-top: 1.5rem; text-align: center;">
+            <p style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">2024 P.S.V. de Conkal - Productos y Servicios Veterinarios. Todos los derechos reservados.</p>
+            <p style="color: rgba(255,255,255,0.3); font-size: 0.75rem; margin-top: 0.3rem;">Conkal, Yucatan, Mexico 🐾</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+<a href="https://wa.me/529993251986?text=%F0%9F%90%BE%20Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20para%20mi%20mascota" target="_blank" class="float-wa" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ========== BACK TO TOP ========== -->
+<button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Volver arriba">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<script>
+    // ========== VARIABLES GLOBALES ==========
+    const PHONE = '529993251986';
+    let selectedServices = [];
+    let selectedPetType = '';
+
+    // ========== INTRO SPLASH ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        const splashPaws = document.getElementById('splash-paws');
+        for (let i = 0; i < 12; i++) {
+            const paw = document.createElement('div');
+            paw.className = 'paw-trail';
+            paw.textContent = '🐾';
+            paw.style.cssText = `left:${Math.random()*90}%;top:${Math.random()*90}%;font-size:${1+Math.random()*2}rem;--rot:${-30+Math.random()*60}deg;animation-delay:${Math.random()*2}s;color:rgba(255,255,255,0.15);`;
+            splashPaws.appendChild(paw);
+        }
+        document.getElementById('enter-site-btn').addEventListener('click', closeSplash);
+        setTimeout(closeSplash, 5000);
+    });
+
+    function closeSplash() {
+        const splash = document.getElementById('intro-splash');
+        if (!splash.classList.contains('fade-out')) {
+            splash.classList.add('fade-out');
+            setTimeout(() => { splash.style.display = 'none'; }, 800);
+        }
+    }
+
+    // ========== FLOATING PAWS ==========
+    (function() {
+        const container = document.getElementById('floating-paws');
+        for (let i = 0; i < 15; i++) {
+            const paw = document.createElement('div');
+            paw.className = 'floating-paw';
+            paw.textContent = '🐾';
+            paw.style.cssText = `left:${Math.random()*100}%;font-size:${1+Math.random()*1.5}rem;animation-duration:${15+Math.random()*20}s;animation-delay:${Math.random()*15}s;`;
+            container.appendChild(paw);
+        }
+    })();
+
+    // ========== PET WALKER ==========
+    function changePetWalker() {
+        const pets = ['🐕', '🐈', '🐕‍🦺', '🐩', '🐈‍⬛', '🐰'];
+        const walker = document.getElementById('pet-walker');
+        walker.textContent = pets[Math.floor(Math.random() * pets.length)];
+        walker.style.animation = 'none';
+        walker.offsetHeight;
+        walker.style.animation = 'walkAcross 25s linear infinite';
+    }
+    setInterval(changePetWalker, 25000);
+
+    // ========== NAVBAR SCROLL ==========
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', function() {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        backToTop.classList.toggle('visible', window.scrollY > 500);
+    });
+
+    // ========== MOBILE MENU ==========
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+        document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // ========== SCROLL REVEAL ==========
+    function handleScrollReveal() {
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.85) {
+                el.classList.add('visible');
+            }
+        });
+    }
+    window.addEventListener('scroll', handleScrollReveal);
+    window.addEventListener('load', handleScrollReveal);
+
+    // ========== COUNT UP ==========
+    function animateCounters() {
+        document.querySelectorAll('.count-up').forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            if (!target || counter.dataset.animated) return;
+            if (counter.getBoundingClientRect().top > window.innerHeight) return;
+            counter.dataset.animated = 'true';
+            const duration = 2000;
+            const startTime = performance.now();
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                counter.textContent = Math.floor(eased * target).toLocaleString();
+                if (progress < 1) requestAnimationFrame(update);
+                else counter.textContent = target.toLocaleString();
+            }
+            requestAnimationFrame(update);
+        });
+    }
+    window.addEventListener('scroll', animateCounters);
+    window.addEventListener('load', animateCounters);
+
+    // ========== SCHEDULE STATUS ==========
+    function updateScheduleStatus() {
+        const now = new Date();
+        const utcOffset = -6;
+        const localNow = new Date(now.getTime() + (now.getTimezoneOffset() + (utcOffset * 60)) * 60000);
+        const day = localNow.getDay();
+        const currentMinutes = localNow.getHours() * 60 + localNow.getMinutes();
+        let isOpen = false;
+        let statusText = '';
+
+        if (day >= 1 && day <= 5) {
+            if (currentMinutes >= 540 && currentMinutes < 1200) { isOpen = true; statusText = 'Abierto ahora'; }
+            else { statusText = 'Cerrado - Urgencias 24/7'; }
+        } else if (day === 6) {
+            if (currentMinutes >= 540 && currentMinutes < 900) { isOpen = true; statusText = 'Abierto ahora'; }
+            else { statusText = 'Cerrado - Urgencias 24/7'; }
+        } else {
+            statusText = 'Solo urgencias';
+        }
+
+        const badge = document.getElementById('schedule-badge-info');
+        const text = document.getElementById('schedule-text-info');
+        if (badge && text) {
+            text.textContent = statusText;
+            badge.className = 'schedule-badge ' + (isOpen ? 'open' : 'closed');
+        }
+    }
+    updateScheduleStatus();
+    setInterval(updateScheduleStatus, 60000);
+
+    // ========== FORM HELPERS ==========
+    function selectPetType(chip) {
+        document.querySelectorAll('.pet-type-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        selectedPetType = chip.getAttribute('data-value');
+    }
+
+    function toggleService(chip) {
+        chip.classList.toggle('selected');
+        const service = chip.getAttribute('data-service');
+        if (chip.classList.contains('selected')) {
+            if (!selectedServices.includes(service)) selectedServices.push(service);
+        } else {
+            selectedServices = selectedServices.filter(s => s !== service);
+        }
+    }
+
+    // ========== SEND WHATSAPP ==========
+    function sendWhatsApp() {
+        const name = document.getElementById('form-name').value.trim();
+        const phone = document.getElementById('form-phone').value.trim();
+        const pet = document.getElementById('form-pet').value.trim();
+        const message = document.getElementById('form-message').value.trim();
+
+        if (!name) { showToast('Por favor ingresa tu nombre', 'error'); document.getElementById('form-name').focus(); return; }
+        if (!phone) { showToast('Por favor ingresa tu telefono', 'error'); document.getElementById('form-phone').focus(); return; }
+        if (!pet) { showToast('Por favor ingresa el nombre de tu mascota', 'error'); document.getElementById('form-pet').focus(); return; }
+        if (!selectedPetType) { showToast('Por favor selecciona el tipo de mascota', 'error'); return; }
+        if (selectedServices.length === 0) { showToast('Por favor selecciona al menos un servicio', 'error'); return; }
+
+        let waMessage = `🐾 *NUEVA CITA - P.S.V. de Conkal*\n\n`;
+        waMessage += `👤 *Nombre:* ${name}\n📱 *Telefono:* ${phone}\n🐾 *Mascota:* ${pet}\n🐕 *Tipo:* ${selectedPetType}\n🏥 *Servicios:* ${selectedServices.join(', ')}\n`;
+        if (message) waMessage += `💬 *Mensaje:* ${message}\n`;
+        waMessage += `\n_Esperamos su confirmacion. Gracias por confiar en P.S.V. de Conkal_ 🐾`;
+
+        window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(waMessage)}`, '_blank');
+        showToast('Redirigiendo a WhatsApp...', 'success');
+        createConfetti();
+    }
+
+    // ========== TOAST ==========
+    function showToast(message, type) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.style.background = type === 'error' ? '#c62828' : '#1b5e20';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ========== CONFETTI ==========
+    function createConfetti() {
+        const colors = ['#FFC107', '#1565C0', '#FF6B6B', '#43A047', '#ab47bc', '#25D366'];
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.cssText = `left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${5+Math.random()*10}px;height:${5+Math.random()*10}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation-delay:${Math.random()*0.5}s;animation-duration:${2+Math.random()*2}s;`;
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 4000);
+        }
+    }
+
+    // ========== SMOOTH SCROLL ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========== SERVICE CARD -> FORM ==========
+    document.querySelectorAll('.service-card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            const serviceName = this.querySelector('h3').textContent;
+            document.querySelectorAll('#services-container .service-chip').forEach(chip => {
+                if (chip.getAttribute('data-service') === serviceName || chip.textContent.includes(serviceName)) {
+                    chip.classList.add('selected');
+                    if (!selectedServices.includes(chip.getAttribute('data-service'))) {
+                        selectedServices.push(chip.getAttribute('data-service'));
+                    }
+                }
+            });
+        });
+    });
+
+    // ========== PARALLAX HERO ==========
+    if (window.innerWidth > 768) {
+        const heroSection = document.querySelector('.hero-section');
+        heroSection.addEventListener('mousemove', function(e) {
+            const rect = heroSection.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            heroSection.querySelectorAll('.hero-blob').forEach((blob, i) => {
+                const speed = (i + 1) * 15;
+                blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    }
+
+    // ========== INTERSECTION OBSERVER ==========
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
